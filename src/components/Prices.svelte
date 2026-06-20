@@ -1,7 +1,6 @@
 <script>
   import { onMount } from "svelte";
 
-  // Svelte 5 runes
   let ids = $state([]); // qué criptos mostrar (las manda Vue)
   let prices = $state({}); // { bitcoin: 65000, ... }
   let updatedAt = $state("");

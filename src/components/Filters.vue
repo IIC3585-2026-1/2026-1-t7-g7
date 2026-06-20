@@ -1,18 +1,13 @@
 <script setup>
 import { ref, watch } from "vue";
 
-// Recibe la lista de criptos desde Astro (fetch estático en el server).
 const props = defineProps({ coins: Array });
 
-// Estado reactivo: qué criptos están seleccionadas. Empieza con la primera.
 const selected = ref(props.coins.length ? [props.coins[0].id] : []);
 
-// Cada vez que cambia la selección, avisamos al MUNDO con un CustomEvent.
-// La isla de Svelte está escuchando este evento en window.
 watch(
   selected,
   (ids) => {
-    // En SSR no existe window; solo emitimos en el navegador.
     if (typeof window === "undefined") return;
     window.dispatchEvent(
       new CustomEvent("crypto-changed", { detail: { ids: [...ids] } })
