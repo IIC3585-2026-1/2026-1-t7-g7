@@ -1,0 +1,23 @@
+---
+// Layout estático: Header + Footer + estilos globales. Esto es el "océano" de Astro.
+import "../styles/global.css";
+const { title = "Océano Cripto" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <header class="border-b border-slate-800 px-6 py-4">
+      <h1 class="text-xl font-bold">Valores Criptomoneda</h1>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-6 py-8">
+      <slot />
+    </main>
+  </body>
+</html>

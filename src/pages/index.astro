@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Filters from "../components/Filters.vue";
+import Prices from "../components/Prices.svelte";
+
+// --- Fetch ESTÁTICO en el servidor (Astro) ---
+// Datos que casi no cambian: la lista de criptomonedas disponibles (id + nombre).
+// Se ejecuta en el server, no se manda JS al cliente para esto.
+const FALLBACK = [
+  { id: "bitcoin", name: "Bitcoin" },
+  { id: "ethereum", name: "Ethereum" },
+  { id: "solana", name: "Solana" },
+  { id: "cardano", name: "Cardano" },
+  { id: "dogecoin", name: "Dogecoin" },
+];
+
+let coins = FALLBACK;
+try {
+  const res = await fetch(
+    "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=8&page=1"
+  );
+  if (res.ok) {
+    const data = await res.json();
+    coins = data.map((c) => ({ id: c.id, name: c.name }));
+  }
+} catch {
+  // sin red en build → usamos la lista de respaldo
+}
+---
+
+<Layout>
+  <!-- Isla Vue: filtros. client:load = interactivo de inmediato. -->
+  <Filters coins={coins} client:load />
+
+  <!-- Isla Svelte: precios en vivo. client:visible = arranca al hacer scroll. -->
+  <Prices client:visible />
+</Layout>
